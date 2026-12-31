@@ -1,67 +1,43 @@
-import { useRef, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import styles from './ProgressRing.module.css'
 
-export default function ProgressRing({ percentage, color, title, label, sublabel, size = 130 }) {
-  const stroke = 13
-  const radius = (size - stroke) / 2
-  const circumference = 2 * Math.PI * radius
-  const circleRef = useRef(null)
-  const didMount = useRef(false)
+const SIZE = 104
+const STROKE = 10
+const RADIUS = (SIZE - STROKE) / 2 - 1
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
-  // Mount animation: paint empty ring first, then animate to target via double-RAF
+/** A 0-100 ring. A null value draws an empty track, not a zero. */
+export default function ProgressRing({ value, color, title, sublabel, large = false }) {
+  // Start empty, then let the CSS transition carry the arc to each new value.
+  const [shown, setShown] = useState(0)
   useEffect(() => {
-    const el = circleRef.current
-    if (!el) return
-
-    el.style.transition = 'none'
-    el.style.strokeDashoffset = circumference
-
-    let r2
-    const r1 = requestAnimationFrame(() => {
-      r2 = requestAnimationFrame(() => {
-        el.style.transition = 'stroke-dashoffset 0.7s cubic-bezier(0.4,0,0.2,1), stroke 0.5s ease'
-        const pct = Math.min(Math.max(percentage, 0), 100)
-        el.style.strokeDashoffset = circumference - (pct / 100) * circumference
-        didMount.current = true
-      })
-    })
-    return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2) }
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Animate on every subsequent percentage change (e.g. minute ticks, todo checks)
-  useEffect(() => {
-    if (!didMount.current) return
-    const el = circleRef.current
-    if (!el) return
-    const pct = Math.min(Math.max(percentage, 0), 100)
-    el.style.strokeDashoffset = circumference - (pct / 100) * circumference
-  }, [percentage, circumference])
+    const id = requestAnimationFrame(() => setShown(Math.min(Math.max(value ?? 0, 0), 100)))
+    return () => cancelAnimationFrame(id)
+  }, [value])
 
   return (
     <div className={styles.wrapper}>
       {title && <p className={styles.title}>{title}</p>}
-      <div className={styles.ringWrap}>
-        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-          <circle cx={size / 2} cy={size / 2} r={radius} strokeWidth={stroke} className={styles.track} />
-          <circle
-            ref={circleRef}
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            strokeWidth={stroke}
-            stroke={color}
-            fill="none"
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            strokeDashoffset={circumference}
-            transform={`rotate(-90 ${size / 2} ${size / 2})`}
-          />
+      <div className={`${styles.ringWrap} ${large ? styles.large : ''}`}>
+        <svg viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true">
+          <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} strokeWidth={STROKE} className={styles.track} />
+          {value !== null && (
+            <circle
+              cx={SIZE / 2}
+              cy={SIZE / 2}
+              r={RADIUS}
+              strokeWidth={STROKE}
+              stroke={color}
+              className={styles.arc}
+              strokeDasharray={CIRCUMFERENCE}
+              strokeDashoffset={CIRCUMFERENCE * (1 - shown / 100)}
+              transform={`rotate(-90 ${SIZE / 2} ${SIZE / 2})`}
+            />
+          )}
         </svg>
-        <div className={styles.center}>
-          <span className={styles.pct}>{label}</span>
-          {sublabel && <span className={styles.sub}>{sublabel}</span>}
-        </div>
+        <span className={styles.value}>{value ?? '–'}</span>
       </div>
+      {sublabel && <p className={styles.sub}>{sublabel}</p>}
     </div>
   )
 }

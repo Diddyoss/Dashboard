@@ -1,0 +1,18 @@
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.readout { font-size: 11px; color: #a0a0a0; text-align: right; }
+.readout strong { font-size: 13px; color: #eeeeee; margin-right: 4px; }
+.svg { width: 100%; display: block; touch-action: pan-y; border-radius: 4px; }
+.svg:focus-visible { outline: 2px solid #8a8a8a; outline-offset: 2px; }
+.grid { stroke: #262626; stroke-width: 1; }
+.cross { stroke: #5a5a5a; stroke-width: 1; }
+.dot { stroke: #161616; stroke-width: 2; }
+.band { fill: #2b2b2b; }
+.axis { font-size: 10px; fill: #a0a0a0; font-family: inherit; }
+.caption { font-size: 11px; color: #a0a0a0; margin-top: 8px; display: flex; align-items: center; gap: 6px; }
+.swatch { width: 10px; height: 10px; border-radius: 2px; background: #2b2b2b; border: 1px solid #4a4a4a; }
+.details { font-size: 11px; color: #a0a0a0; margin-top: 10px; }
+.details summary { cursor: pointer; padding: 4px 0; }
+.details table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.details th { font-weight: 400; text-align: left; }
+.details td { text-align: right; color: #eeeeee; }
+.details th, .details td { padding: 5px 0; border-top: 1px solid #262626; }

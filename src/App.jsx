@@ -1,29 +1,33 @@
-import { useState } from 'react'
-import { useLocalStorage } from './hooks/useLocalStorage'
+import { useEffect, useState } from 'react'
+import { useHashRoute } from './hooks/useHashRoute'
+import { SIGNED_OUT } from './utils/api'
 import Nav from './components/Nav'
-import HomeTab from './components/HomeTab'
-import HealthTab from './components/HealthTab'
-import WaterTab from './components/WaterTab'
+import LoginPage from './pages/LoginPage'
+import HomePage from './pages/HomePage'
+import SleepPage from './pages/SleepPage'
+import RecoveryPage from './pages/RecoveryPage'
+import StrainPage from './pages/StrainPage'
 import styles from './App.module.css'
 
-const DEFAULT_SETTINGS = {
-  wakeTime: '07:00',
-  sleepTime: '23:00',
-  waterGoal: 2000,
-}
+const PAGES = { sleep: SleepPage, recovery: RecoveryPage, strain: StrainPage }
 
 export default function App() {
-  const [tab, setTab] = useState('home')
-  const [settings, setSettings] = useLocalStorage('dashboard:settings', DEFAULT_SETTINGS)
+  const route = useHashRoute()
+  const [signedOut, setSignedOut] = useState(false)
 
+  useEffect(() => {
+    const onSignedOut = () => setSignedOut(true)
+    window.addEventListener(SIGNED_OUT, onSignedOut)
+    return () => window.removeEventListener(SIGNED_OUT, onSignedOut)
+  }, [])
+
+  if (signedOut) return <LoginPage onSignedIn={() => setSignedOut(false)} />
+
+  const Page = PAGES[route] || HomePage
   return (
     <div className={styles.app}>
-      <main className={styles.main}>
-        {tab === 'home' && <HomeTab settings={settings} setSettings={setSettings} />}
-        {tab === 'health' && <HealthTab />}
-        {tab === 'water' && <WaterTab settings={settings} setSettings={setSettings} />}
-      </main>
-      <Nav activeTab={tab} onTabChange={setTab} />
+      <main className={styles.main}><Page /></main>
+      <Nav active={PAGES[route] ? route : ''} />
     </div>
   )
 }

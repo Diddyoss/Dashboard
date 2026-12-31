@@ -19,9 +19,10 @@
   flex-direction: column;
   align-items: center;
   gap: 3px;
-  padding: 8px 20px;
+  padding: 8px 10px;
   border-radius: 4px;
-  color: #444444;
+  color: #8a8a8a;
+  text-decoration: none;
   transition: color 0.15s, background 0.15s;
   min-width: 64px;
 }
@@ -31,7 +32,7 @@
 }
 
 .tab.active {
-  color: #aaaaaa;
+  color: #eeeeee;
 }
 
 .icon {
@@ -50,6 +51,6 @@
 .label {
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
 }

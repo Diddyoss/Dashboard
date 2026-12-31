@@ -1,0 +1,63 @@
+.page {
+  padding: 24px 16px;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.headingRow { display: flex; align-items: center; gap: 8px; }
+.heading { font-size: 26px; font-weight: 700; letter-spacing: -1px; line-height: 1; }
+.meta { font-size: 11px; color: #a0a0a0; margin-top: 8px; line-height: 1.5; }
+.actions { display: flex; gap: 4px; }
+
+.iconBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a0a0a0;
+}
+.iconBtn:active { background: #1e1e1e; }
+.iconBtn:disabled { opacity: 0.4; }
+.iconBtn svg { width: 18px; height: 18px; }
+
+.card {
+  background: #161616;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  padding: 16px;
+}
+.cardTitle { font-size: 12px; font-weight: 700; color: #b5b5b5; }
+.hero { display: flex; justify-content: center; padding: 24px 16px; }
+
+.notice {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cccccc;
+  background: #1e1e1e;
+  border: 1px solid #333333;
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tileLabel { font-size: 11px; color: #a0a0a0; line-height: 1.4; }
+.tileValue { font-size: clamp(17px, 5vw, 20px); white-space: nowrap; font-weight: 700; letter-spacing: -0.5px; margin-top: 6px; }
+.tileUnit { font-size: 12px; font-weight: 400; color: #a0a0a0; letter-spacing: 0; margin-left: 4px; }
+.tileNote { font-size: 11px; color: #a0a0a0; line-height: 1.4; margin-top: 6px; }
+
+.rows { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.rowName { text-transform: capitalize; }
+.rowNote { font-size: 11px; color: #a0a0a0; margin-top: 4px; line-height: 1.4; }
+.bar { height: 6px; background: #262626; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.barFill { height: 100%; border-radius: 3px; }
+
+.skeleton { height: 168px; animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
