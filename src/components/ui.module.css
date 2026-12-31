@@ -32,7 +32,7 @@
   border-radius: 6px;
   padding: 16px;
 }
-.cardTitle { font-size: 12px; font-weight: 700; color: #b5b5b5; }
+.cardTitle { font-family: var(--font-display); font-size: 12px; font-weight: 700; color: #b5b5b5; }
 .hero { display: flex; justify-content: center; padding: 24px 16px; }
 
 .notice {
@@ -47,12 +47,13 @@
 
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .tileLabel { font-size: 11px; color: #a0a0a0; line-height: 1.4; }
-.tileValue { font-size: clamp(17px, 5vw, 20px); white-space: nowrap; font-weight: 700; letter-spacing: -0.5px; margin-top: 6px; }
+.tileValue { font-family: var(--font-display); font-size: clamp(17px, 5vw, 20px); white-space: nowrap; font-weight: 700; letter-spacing: -0.5px; margin-top: 6px; }
 .tileUnit { font-size: 12px; font-weight: 400; color: #a0a0a0; letter-spacing: 0; margin-left: 4px; }
 .tileNote { font-size: 11px; color: #a0a0a0; line-height: 1.4; margin-top: 6px; }
 
 .rows { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
 .row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.row span:last-child:not(.rowName) { font-family: var(--font-display); }
 .rowName { text-transform: capitalize; }
 .rowNote { font-size: 11px; color: #a0a0a0; margin-top: 4px; line-height: 1.4; }
 .bar { height: 6px; background: #262626; border-radius: 3px; margin-top: 6px; overflow: hidden; }

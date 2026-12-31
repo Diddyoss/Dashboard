@@ -4,16 +4,26 @@
   padding: 0;
 }
 
+:root {
+  --font-text: 'DM Sans', system-ui, sans-serif;
+  /* Headings, big numbers and chart scales. */
+  --font-display: 'Space Mono', 'Courier New', monospace;
+}
+
 html, body, #root {
   height: 100%;
 }
 
 body {
-  font-family: 'Space Mono', 'Courier New', monospace;
+  font-family: var(--font-text);
   background: #0d0d0d;
   color: #eeeeee;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2 {
+  font-family: var(--font-display);
 }
 
 button {
