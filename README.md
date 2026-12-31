@@ -13,6 +13,12 @@ Battery), a page behind each, and a short AI summary of the day.
 
 `npm test` runs the server tests on made-up data.
 
+## Sample data
+
+A Vercel preview with no `GARMIN_PERSONAL_API_KEY` shows made-up numbers and
+skips the passcode. Production never does, and adding the key turns it off. To
+see it locally: `VERCEL_ENV=preview npm run dev`. It lives in `api/_lib/demo.js`.
+
 ## Where the numbers come from
 
 | Ring | Garmin value |

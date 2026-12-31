@@ -32,7 +32,7 @@ export default function SummaryCard({ version }) {
           <h2 className={styles.headline}>{state.headline}</h2>
           <p className={styles.body}>{state.summary}</p>
           <p className={styles.suggestion}>{state.suggestion}</p>
-          <p className={styles.footnote}>Written by AI from the metrics in this app. Not medical advice.</p>
+          <p className={styles.footnote}>{state.demo ? 'Example text, not written by AI.' : 'Written by AI from the metrics in this app. Not medical advice.'}</p>
         </>
       )}
     </section>

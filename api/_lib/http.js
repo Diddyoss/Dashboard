@@ -1,6 +1,7 @@
 import { AppError } from './errors.js'
 import { isSignedIn } from './auth.js'
 import { isDateKey, daysBetween } from './dates.js'
+import { isDemo, withVisitor } from './demo.js'
 
 export function json(body, status = 200, headers = {}) {
   return Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } })
@@ -28,9 +29,12 @@ function readDate(url) {
 export function dataRoute(handler) {
   return async function GET(request) {
     try {
-      if (!isSignedIn(request)) throw new AppError('signed_out', 401)
+      const demo = isDemo() // sample data only, so there is nothing to protect
+      if (!demo && !isSignedIn(request)) throw new AppError('signed_out', 401)
       const url = new URL(request.url, 'http://localhost')
-      return json(await handler({ date: readDate(url), fresh: url.searchParams.get('fresh') === '1' }))
+      const input = { date: readDate(url), fresh: url.searchParams.get('fresh') === '1' }
+      if (demo) return json({ ...(await withVisitor(request, input.date, () => handler(input))), demo: true })
+      return json(await handler(input))
     } catch (error) {
       return errorResponse(error)
     }

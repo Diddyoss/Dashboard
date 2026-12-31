@@ -1,6 +1,7 @@
 // Minimal client for Garmin's official Personal API.
 // The API key is exchanged for a ~24h bearer token, held in memory only.
 import { AppError } from './errors.js'
+import { demoGarmin, isDemo } from './demo.js'
 
 const DEFAULT_BASE_URL = 'https://personal.connectapi.garmin.com'
 const TOKEN_PATH = '/personalapitoken-service/personal-api/personal-api-key/token'
@@ -60,6 +61,7 @@ async function getToken() {
 
 /** GET a Personal API path. Resolves to null when Garmin has no data for it. */
 export async function garminGet(path, params = {}) {
+  if (isDemo()) return demoGarmin(path)
   const query = new URLSearchParams(params).toString()
   const url = query ? `${path}?${query}` : path
 

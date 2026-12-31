@@ -3,6 +3,7 @@ import { messageFor, signOut } from '../utils/api'
 import { duration, longDate, syncedText, todayKey } from '../utils/date'
 import { COLORS } from '../colors'
 import PulseDot from '../components/PulseDot'
+import DemoNotice from '../components/DemoNotice'
 import ProgressRing from '../components/ProgressRing'
 import SummaryCard from '../components/SummaryCard'
 import ui from '../components/ui.module.css'
@@ -53,12 +54,15 @@ export default function HomePage() {
           <button className={ui.iconBtn} onClick={() => reload(true)} disabled={loading} aria-label="Refresh">
             <Icon d="M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0114.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0020.5 15" />
           </button>
-          <button className={ui.iconBtn} onClick={() => signOut().catch(() => {})} aria-label="Sign out">
-            <Icon d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
-          </button>
+          {!loading && !data?.demo && (
+            <button className={ui.iconBtn} onClick={() => signOut().catch(() => {})} aria-label="Sign out">
+              <Icon d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
+            </button>
+          )}
         </div>
       </header>
 
+      {data?.demo && <DemoNotice />}
       {error && <p className={ui.notice} role="alert">{messageFor(error)}</p>}
 
       {data ? (
